@@ -1,0 +1,50 @@
+# LaTeX build artifacts
+*.log
+*.aux
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.toc
+*.out
+*.nav
+*.snm
+*.vrb
+*.acn
+*.bcf
+*.fff
+*.glo
+*.glsdefs
+*.ist
+*.lof
+*.lot
+*.run.xml
+*.ttt
+*.cut
+
+# Output files
+*.pdf
+
+# Lwarp (HTML/Word conversion) artifacts
+lwarp*.css
+lwarp*.txt
+lwarp.ist
+lwarp.xdy
+lwarpmk.conf
+*.lwarpmkconf
+*_html.tex
+sample_project.css
+
+# Backup files
+*.bak*
+*.bak
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
