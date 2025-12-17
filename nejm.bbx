@@ -2,7 +2,7 @@
 
 \RequireBibliographyStyle{numeric}
 
-\ExecuteBibliographyOptions{sorting=none, maxbibnames=6, minbibnames=3, doi=true, isbn=false, url=false, uniquename=false, uniquelist=false, giveninits=true, terseinits=true}
+\ExecuteBibliographyOptions{sorting=none, maxbibnames=6, minbibnames=6, doi=true, isbn=false, url=false, uniquename=false, uniquelist=false, giveninits=true, terseinits=true}
 
 \DeclareFieldFormat[article,inbook,incollection,inproceedings,patent,thesis,unpublished]{title}{{#1\isdot}}
 \renewbibmacro{in:}{}
@@ -18,7 +18,7 @@
         \printfield{series}%
         \setunit{\addspace}}%
     \usebibmacro{issue+date}%
-    \setunit{\addsemicolon\addspace}%
+    \setunit{\addsemicolon}%
     \printfield{volume}%
     \iffieldundef{number}
     {}
@@ -40,13 +40,17 @@
 % Remove "and" from list of authors
 \renewcommand*{\finalnamedelim}{\multinamedelim}
 
+% Format edition with "ed." suffix (NLM standard)
+\DeclareFieldFormat{edition}{#1 ed\adddot}
+
 % Bib list with num-dot format
 \DeclareFieldFormat{labelnumberwidth}{#1\adddot}
 \DeclareFieldFormat{shorthandwidth}{\mkbibparens{#1}}
 
-% DOI should be lowercase
+% DOI should be lowercase - display clean format with hyperlink
+% NLM standard: "doi: 10.xxxx/xxxxx" (not full URL in display)
 \DeclareFieldFormat{doi}{%
   \mkbibacro{doi}\addcolon\space
   \ifhyperref
-    {\href{https://doi.org/#1}{\nolinkurl{#1}}}
-    {\nolinkurl{#1}}}
+    {\href{https://doi.org/#1}{#1}}%
+    {#1}}

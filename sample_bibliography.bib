@@ -1,20 +1,227 @@
-@book{Lamport:Book:1989,
- author = {Lamport, Leslie},
- title = {Latex: A Document Preparation System},
- year = {1986},
- isbn = {0-201-15790-X},
- publisher = {Addison-Wesley Longman Publishing Co., Inc.},
- address = {Boston, MA, USA},
+% ======================================================
+% RSNA CITATION EXAMPLES - Sample Bibliography
+% ======================================================
+% This file demonstrates NLM-compliant citations for common
+% entry types used in radiology and medical research.
+%
+% For complete formatting rules, see the documentation in rsnastyle.tex
+% ======================================================
+
+% ======================================================
+% ENTRY 1: Standard Journal Article with DOI
+% Most common format - published research with DOI
+% ======================================================
+@article{Geis:Radiology:2019,
+  title={Ethics of Artificial Intelligence in Radiology: Summary of the Joint European and North American Multisociety Statement},
+  author={Geis, J Raymond and Brady, Adrian P and Wu, Carol C and Spencer, Jack and Ranschaert, Erik and Jaremko, Jacob L and Langer, Steve G and Borondy Kitts, Andrea and Birch, Judy and Shields, William F and others},
+  journal={Radiology},
+  year={2019},
+  volume={293},
+  number={2},
+  pages={436--440},
+  doi={10.1148/radiol.2019191586}
 }
 
-@article{Burkhardt:JNS:2019,
-  title={Incidence, classification, and treatment of angiographically occult intracranial aneurysms found during microsurgical aneurysm clipping of known aneurysms},
-  author={{\v{S}}migoc, Toma{\v{z}} and de Burkhardt, Jan-Karl and von der Chua, Michelle H and MacWinkler, Ethan A and Rutledge, W Caleb and Lawton, Michael T},
-  journal={J Neurosurg},
-  volume={132},
-  number={2},
-  pages={434--441},
-  year={2019},
-  publisher={American Association of Neurological Surgeons},
-  doi={10.3171/2018.11.jns182416},
+% ======================================================
+% ENTRY 2: Journal Article - Multiple Authors (7+)
+% Demonstrates "et al." - template shows first 6 only
+% ======================================================
+@article{Rose:BrainRes:2002,
+  title={Regulation of interstitial excitatory amino acid concentrations after cortical contusion injury},
+  author={Rose, Mary E and Huerbin, Michael B and Melick, Jennifer and Marion, Donald W and Palmer, Amy M and Schiding, John K and Statler, Kimberly D},
+  journal={Brain Res},
+  year={2002},
+  volume={935},
+  number={1-2},
+  pages={40--46}
 }
+
+% ======================================================
+% ENTRY 3: Journal Article - Epub Ahead of Print
+% Shows electronic publication before print edition
+% ======================================================
+@article{Yu:Blood:2002,
+  title={Immortalization of yolk sac-derived precursor cells},
+  author={Yu, Wen M and Hawley, Toby S and Hawley, Robert G and Qu, Cheng-Kui},
+  journal={Blood},
+  year={2002},
+  month={Nov},
+  day={15},
+  volume={100},
+  number={10},
+  pages={3828--3831},
+  note={Epub 2002 Jul 5}
+}
+
+% ======================================================
+% ENTRY 4: Book - Single Author
+% Complete book citation with edition and publisher info
+% ======================================================
+@book{Lamport:LaTeX:1994,
+  title={LaTeX: A Document Preparation System},
+  author={Lamport, Leslie},
+  edition={2nd},
+  publisher={Addison-Wesley},
+  address={Boston, MA},
+  year={1994}
+}
+
+% ======================================================
+% ENTRY 5: Book - Edited (Multiple Editors)
+% Edited books show "eds." notation
+% ======================================================
+@book{Gilstrap:OperativeObstetrics:2002,
+  title={Operative Obstetrics},
+  editor={Gilstrap, Larry C and Cunningham, F Gary and VanDorsten, James P},
+  edition={2nd},
+  publisher={McGraw-Hill},
+  address={New York},
+  year={2002}
+}
+
+% ======================================================
+% ENTRY 6: Book Chapter
+% Citation of specific chapter within edited book
+% ======================================================
+@incollection{Meltzer:ChromosomeAlterations:2002,
+  title={Chromosome alterations in human solid tumors},
+  author={Meltzer, Paul S and Kallioniemi, Anne and Trent, Jeffrey M},
+  booktitle={The Genetic Basis of Human Cancer},
+  editor={Vogelstein, Bert and Kinzler, Kenneth W},
+  publisher={McGraw-Hill},
+  address={New York},
+  pages={93--113},
+  year={2002}
+}
+
+% ======================================================
+% ENTRY 7: Conference Proceedings (Entire Volume)
+% When citing the proceedings as a whole
+% ======================================================
+@proceedings{Harnden:GermCellTumours:2002,
+  title={Germ cell tumours V},
+  editor={Harnden, Patrick and Joffe, Jonathan K and Jones, William G},
+  booktitle={Proceedings of the 5th Germ Cell Tumour Conference; 2001 Sep 13--15; Leeds, UK},
+  publisher={Springer},
+  address={New York},
+  year={2002}
+}
+
+% ======================================================
+% ENTRY 8: Conference Paper/Presentation
+% Specific paper presented at conference
+% ======================================================
+@inproceedings{Christensen:GeneticProgramming:2002,
+  title={An analysis of Koza's computational effort statistic for genetic programming},
+  author={Christensen, Steffen and Oppacher, Franz},
+  booktitle={Genetic programming. EuroGP 2002: Proceedings of the 5th European Conference on Genetic Programming; 2002 Apr 3--5; Kinsdale, Ireland},
+  publisher={Springer},
+  address={Berlin},
+  pages={182--191},
+  year={2002}
+}
+
+% ======================================================
+% ENTRY 9: Organization/Corporate Author
+% When author is an institution, not an individual
+% NOTE: Use double braces around corporate name
+% ======================================================
+@article{DiabetesPrevention:Hypertension:2002,
+  title={Hypertension, Insulin, and Proinsulin in Participants with Impaired Glucose Tolerance},
+  author={{Diabetes Prevention Program Research Group}},
+  journal={Hypertension},
+  year={2002},
+  volume={40},
+  number={5},
+  pages={679--686}
+}
+
+% ======================================================
+% ENTRY 10: Website/Online Resource
+% For web pages or online resources (when no DOI)
+% Include access date for web sources
+% ======================================================
+@misc{NLM:CitesMedicine:2024,
+  author={{National Library of Medicine}},
+  title={Citing Medicine: The NLM Style Guide for Authors, Editors, and Publishers},
+  url={https://www.ncbi.nlm.nih.gov/books/NBK7256/},
+  year={2024},
+  note={Accessed: December 17, 2024}
+}
+
+% ======================================================
+% ENTRY 11: Preprint/ArXiv
+% For manuscripts not yet published
+% Include server name and version number
+% ======================================================
+@misc{Alvarez:NeuralNetwork:2017,
+  title={Near Optimal Neural Network Estimator for Spectral X-ray Photon Counting Data with Pileup},
+  author={Alvarez, Ricardo},
+  note={Preprint arXiv:1702.01006v1},
+  year={2017},
+  url={https://arxiv.org/abs/1702.01006}
+}
+
+% ======================================================
+% ENTRY 12: Published Erratum/Correction
+% When correcting a previously published article
+% Include original reference in note field
+% ======================================================
+@article{Malinowski:Rosiglitazone:2000,
+  title={Rosiglitazone in the Treatment of Type 2 Diabetes Mellitus: A Critical Review},
+  author={Malinowski, Joseph M and Bolesta, Susan},
+  journal={Clin Ther},
+  year={2000},
+  volume={22},
+  number={10},
+  pages={1151--1168},
+  note={Erratum in: Clin Ther. 2001;23(2):309.}
+}
+
+% ======================================================
+% ENTRY 13: Retracted Article
+% Use with caution - only cite when discussing retraction
+% Include retraction notice in note field
+% ======================================================
+@article{Feifel:Risperidone:2000,
+  title={Safety and Tolerability of a Rapidly Escalating Dose-Loading Regimen for Risperidone},
+  author={Feifel, David and Moutier, Constance Y and Perry, William},
+  journal={J Clin Psychiatry},
+  year={2000},
+  volume={61},
+  number={12},
+  pages={909--911},
+  note={Retracted in: J Clin Psychiatry. 2002;63(2):169.}
+}
+
+% ======================================================
+% ENTRY 14: Letter to the Editor
+% Correspondence published in journal
+% ======================================================
+@article{Tor:OxygenTherapy:2002,
+  title={International Approaches to the Prescription of Long-Term Oxygen Therapy},
+  author={Tor, Mustafa and Turker, Hakki},
+  journal={Eur Respir J},
+  year={2002},
+  volume={20},
+  number={1},
+  pages={242},
+  note={Letter to the editor}
+}
+
+% ======================================================
+% NOTE: Additional citation information
+% ======================================================
+% FOR MORE EXAMPLES AND DETAILED GUIDANCE:
+%   - See documentation in rsnastyle.tex for formatting rules
+%   - NLM Sample References: https://www.nlm.nih.gov/bsd/uniform_requirements.html
+%   - Citing Medicine: https://www.ncbi.nlm.nih.gov/books/NBK7256/
+%
+% IMPORTANT REMINDERS:
+% 1. Use NLM/MEDLINE journal abbreviations (verify at:
+%    https://www.ncbi.nlm.nih.gov/nlmcatalog/journals)
+% 2. Format DOI as: doi={10.1148/radiol.2024213456} (NOT full URL)
+% 3. Author names: LastName, FirstInitial(s) (e.g., Smith, John A)
+% 4. No periods between initials or after middle initials
+% 5. Include DOI when available (more stable than URLs)
+% ======================================================

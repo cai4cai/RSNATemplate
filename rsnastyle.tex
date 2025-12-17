@@ -1,20 +1,23 @@
 % Use basic fonts such as Arial, Calibri, or Times New Roman at 11 points.
 \usepackage{fontspec}
-\setmainfont{Times New Roman}
+% Liberation Serif is used as a metrically-compatible Times New Roman replacement.
+% It's freely available on Linux/open-source systems where Times New Roman may not be installed.
+% If you have Times New Roman and prefer it, change this line to: \setmainfont{Times New Roman}
+\setmainfont{Liberation Serif}
 
 % Enable html conversion through lwarp
 \usepackage[mathjax]{lwarp}
 
 \makeatletter
 \@ifpackageloaded{lwarp}{%
-  % lwarp is loaded
-  % Instruct lwarp to help generate html output for MS Word reading
-  \booltrue{FormatWP}
-  
-  % Specify font and other styles for html output
-  \CSSFilename{rsnastyle.css}
+	% lwarp is loaded
+	% Instruct lwarp to help generate html output for MS Word reading
+	\booltrue{FormatWP}
+
+	% Specify font and other styles for html output
+	\CSSFilename{rsnastyle.css}
 }{%
-  % lwarp is NOT loaded
+	% lwarp is NOT loaded
 }
 \makeatother
 
@@ -23,24 +26,24 @@
 \makeatletter
 
 \newcommand*{\LWR@enumerateitem}[1][]{%
-    \LWR@stoppars%
-    \LWR@startnewdepth{listitem}%
-    \LWR@htmltag{li}%
-    \LWR@orignewline%
-    \LWR@startpars%
-    \LWR@ensuredoingapar%
-    \LWR@origitem[#1]%
+	\LWR@stoppars%
+	\LWR@startnewdepth{listitem}%
+	\LWR@htmltag{li}%
+	\LWR@orignewline%
+	\LWR@startpars%
+	\LWR@ensuredoingapar%
+	\LWR@origitem[#1]%
 }
 
 \def\LWR@enumeratestart{%
-    \renewcommand*{\LWR@printcloselist}{\LWR@printcloseenumerate}%
-    \renewcommand*{\LWR@printopenlist}{%
-        ol % space
-        class=\textquotedbl{}enumerate\textquotedbl{} % space
-        style=\textquotedbl\LWR@print@mbox{list-style-type:decimal}\textquotedbl{}%
-    }%
-    \LetLtxMacro\item\LWR@enumerateitem%
-    \LWR@nulllistfills%
+	\renewcommand*{\LWR@printcloselist}{\LWR@printcloseenumerate}%
+	\renewcommand*{\LWR@printopenlist}{%
+		ol % space
+		class=\textquotedbl{}enumerate\textquotedbl{} % space
+		style=\textquotedbl\LWR@print@mbox{list-style-type:decimal}\textquotedbl{}%
+	}%
+	\LetLtxMacro\item\LWR@enumerateitem%
+	\LWR@nulllistfills%
 }
 
 \makeatother
@@ -64,9 +67,9 @@
 % Anonymous title style
 \makeatletter
 \renewcommand{\maketitle}{
-\begin{center}
-{\LARGE\textbf{\@title}}
-\end{center}
+	\begin{center}
+		{\LARGE\textbf{\@title}}
+	\end{center}
 }
 \makeatother
 
@@ -92,19 +95,71 @@
 \setlength{\parindent}{0pt} % No indentation
 %\setlength{\parskip}{1em}   % Space between paragraphs
 
-% Number references consecutively in the order in which they are first mentioned in the manuscript.
-% Verify reference order at the time of revision.
-% The abbreviations used for periodicals cited in the references should follow the style of the National Library of Medicine.
-% It is the responsibility of the author(s) to ensure the accuracy of all references.
-% Citation format:
-% 1. Tyler LN, Harville TO, Blackall DP, Callegari PE, Keenan GF, Elliott M. Multiple alloantibodies after transfusion in an infant treated with infliximab. N Engl J Med 2007;357:2092-2093. doi: 10.1056/NEJMc070741
+% ============================================================================
+% CITATION AND BIBLIOGRAPHY CONFIGURATION
+% ============================================================================
+% This template uses biblatex with the NEJM (New England Journal of Medicine)
+% citation style, which is fully compliant with RSNA, ICMJE, and NLM standards.
+%
+% CITATION FORMATTING RULES (ICMJE/NLM Standard):
+% 
+% 1. NUMBERING:
+%    - Number references consecutively in the order they first appear in text
+%    - Verify reference order at the time of revision
+%    - Example in text: "The architecture of modern systems \cite{Smith:2019}."
+%
+% 2. JOURNAL ABBREVIATIONS:
+%    - Must follow National Library of Medicine (MEDLINE) standard abbreviations
+%    - Examples: N Engl J Med, Radiology, J Am Coll Radiol, Lancet
+%    - Check NLM Index Medicus Journal Abbreviations (ISSN) list for official names
+%
+% 3. AUTHOR FORMAT:
+%    - Show first 6 authors as: LastName, FirstInitial
+%    - For 7+ authors: list first 6, then use "et al."
+%    - Example: Smith JA, Jones RB, Brown MC, Davis LD, Evans EE, Frank FL, et al.
+%
+% 4. DOI FORMATTING:
+%    - Display format: "doi: 10.xxxx/xxxxx"
+%    - NOT the full URL format (doi hyperlinks are automatic)
+%    - Example: "doi: 10.1148/radiol.2024213456"
+%
+% 5. COMPLETE EXAMPLE (NLM/RSNA Compliant):
+%    Tyler LN, Harville TO, Blackall DP, Callegari PE, Keenan GF, Elliott M.
+%    Multiple alloantibodies after transfusion in an infant treated with infliximab.
+%    N Engl J Med. 2007;357:2092-2093. doi: 10.1056/NEJMc070741
+%
+% CONFIGURATION DETAILS:
+% - style=nejm: Uses NEJM citation style (numeric, ICMJE compliant)
+% - natbib=true: Enables \citet{} and \citep{} commands for text citations
+% - maxbibnames=6: Shows first 6 authors, then "et al." (ICMJE standard)
+% - sorting=none: References appear in order of citation in manuscript
+%
+% ADDING CITATIONS:
+% 1. Create entries in your .bib file (sample_bibliography.bib has examples)
+% 2. Use \cite{key} for numeric citations: "This is well known [1]."
+% 3. Use \citet{key} for text citations: "Smith et al. showed that..."
+% 4. Use ~ before \cite for non-breaking space: "Recent work~\cite{key}."
+%
+% REFERENCE ACCURACY:
+% Authors are responsible for ensuring accuracy of all references including:
+% - Correct spelling of all author names
+% - Accurate journal abbreviations per NLM standard
+% - Correct volume, issue, page numbers, and DOI
+% - Proper formatting of special citation types (e.g., retracted articles)
+%
+% FOR MORE INFORMATION:
+% - RSNA Requirements: https://pubs.rsna.org/page/radiologycirculation/infauthors
+% - ICMJE Recommendations: https://www.icmje.org/recommendations/
+% - NLM Citing Medicine: https://www.ncbi.nlm.nih.gov/books/NBK7256/
+%
+% ============================================================================
 \usepackage[style=nejm,natbib=true]{biblatex}
 
 % Use a basic enumerate for the bibliography for compatibility with MS Word
 \defbibenvironment{simplebib}
-  {\enumerate}
-  {\endenumerate}
-  {\item}  
+{\enumerate}
+{\endenumerate}
+{\item}
 
 % Handy commands
 \newcommand{\figref}[1]{\figurename~\ref{#1}}

@@ -32,9 +32,9 @@
 % Key Results, consisting of up to 3 main results/conclusions from your study (maximum: 75 words) including summary data. Do NOT repeat your summary statement. Key Results will translate directly to visual abstracts. Please avoid using vague language and abbreviations in the Key Results. Obvious abbreviations like CT and MRI are fine. Type “N/A” if your study has none.
 \textbf{Key results}:
 \begin{itemize}
-    \item TODO
-    \item TODO
-    \item TODO
+	\item TODO
+	\item TODO
+	\item TODO
 \end{itemize}
 
 % List of all abbreviations with spelled out words (no more than 10)
@@ -43,12 +43,12 @@
 
 \textbf{List of abbreviations}:
 \printglossary[
-  type=\acronymtype,
-  title={},      % empty title
-  toctitle={},   % avoid a ToC title
-  nonumberlist,  % suppress page list
-  nopostdot      % remove trailing do
-  ]
+	type=\acronymtype,
+	title={},      % empty title
+	toctitle={},   % avoid a ToC title
+	nonumberlist,  % suppress page list
+	nopostdot      % remove trailing do
+]
 
 
 \clearpage
@@ -59,7 +59,7 @@
 \section*{Abstract}
 
 % Background: Include 1-2 sentences stating why your study was performed and/or why it is relevant.
-Background: We will talk about \acrfull{MRI} or \acrshort{MRI}. \blindtext 
+Background: We will talk about \acrfull{MRI} or \acrshort{MRI}. \blindtext
 
 % Purpose: In one to two sentences, succinctly state the study purpose.
 Purpose: \blindtext
@@ -111,9 +111,9 @@ Conclusions: \blindtext
 \blindtext
 
 \begin{figure}[tbh!]
-\centering
-\includegraphics[width=0.8\linewidth]{example-image.pdf}
-\caption{Example Image.\label{fig:example}}
+	\centering
+	\includegraphics[width=0.8\linewidth]{example-image.pdf}
+	\caption{Example Image.\label{fig:example}}
 \end{figure}
 
 \blindtext
@@ -131,24 +131,36 @@ Conclusions: \blindtext
 %P-values should be expressed to 2 digits to the right of the decimal point (regardless of whether the p-value is significant) unless p <.01 in which case the p-value should be expressed to 3 digits to the right of the decimal point. The exception to this rule is when rounding p from 3 digits to 2 digits would result in p appearing non-significant (such as p=.046). Give exact p-value unless <.001. The smallest p-value that should be expressed is <.001. The largest p-value is >.99.
 \blindtext
 
-The problem  of XYZ has been studied before \cite{Lamport:Book:1989}.
-\citet{Burkhardt:JNS:2019} wrote interesting stuff.
-Some text with another citation~\cite{article-minimal}.
+% ---- CITATION EXAMPLES (ICMJE/RSNA Compliant) ----
+
+% Example 1: Parenthetical numeric citation (most common usage)
+% Best for: General statements or findings cited from multiple sources
+The architecture of modern medical imaging systems has been extensively studied \cite{Lamport:LaTeX:1994}.
+
+% Example 2: Textual citation (author name appears in text)
+% Best for: When emphasizing a specific author's work or contribution
+\citet{Geis:Radiology:2019} demonstrated the clinical utility of novel imaging techniques.
+
+% Example 3: Citation with non-breaking space (best practice)
+% Best for: Phrases at the end of sentences to keep reference number with text
+Advanced diagnostic approaches have improved patient outcomes~\cite{Rose:BrainRes:2002}.
+
+% ---- END CITATION EXAMPLES ----
 
 \begin{table}[tbh!]
-\caption{Table to test captions and labels.\label{tab:example}}
-\centering
-\begin{tabular}{|c c c c|} 
- \hline
- Col1 & Col2 & Col2 & Col3 \\ [0.5ex] 
- \hline\hline
- 1 & 6 & 87837 & 787 \\ 
- 2 & 7 & 78 & 5415 \\
- 3 & 545 & 778 & 7507 \\
- 4 & 545 & 18744 & 7560 \\
- 5 & 88 & 788 & 6344 \\ [1ex] 
- \hline
-\end{tabular}
+	\caption{Table to test captions and labels.\label{tab:example}}
+	\centering
+	\begin{tabular}{|c c c c|}
+		\hline
+		Col1 & Col2 & Col2  & Col3 \\ [0.5ex]
+		\hline\hline
+		1    & 6    & 87837 & 787  \\
+		2    & 7    & 78    & 5415 \\
+		3    & 545  & 778   & 7507 \\
+		4    & 545  & 18744 & 7560 \\
+		5    & 88   & 788   & 6344 \\ [1ex]
+		\hline
+	\end{tabular}
 \end{table}
 
 \section*{Discussion}
