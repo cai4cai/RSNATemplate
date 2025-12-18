@@ -2,12 +2,7 @@
 $pdf_mode = 4;
 
 END {
-  system('echo "Running pdftosvg"; lwarpmk pdftosvg *.pdf');
-  system('echo "Running lwarpmk"; lwarpmk html');
-  system('echo "Running lwarpmk"; lwarpmk html');
-  system('echo "Running biber"; biber output');
-  system('echo "Running lwarpmk"; lwarpmk html1');
-  system('echo "Running lwarpmk"; lwarpmk html1');
-  # pandoc doesn't work very well here. Best to open ht ehtml in MS Word directly
+  system('echo "Running make4ht"; make4ht --lua -e mybuild.mk4 -u main');
+  # pandoc doesn't work very well here. Best to open the html in MS Word directly
   # system('command -v pandoc > /dev/null 2>&1 && { echo "Running pandoc"; pandoc -s main.html -o main.docx; } || { echo "pandoc not found";}');
 }

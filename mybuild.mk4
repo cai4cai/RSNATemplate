@@ -1,0 +1,78 @@
+local domfilter = require "make4ht-domfilter"
+local filter = require "make4ht-filter"
+
+-- CSS inlining code. See https://tex.stackexchange.com/a/605485/172400
+-- this variable will hold contents of the CSS file
+local csscontent
+local function load_css(filename)
+  local f = io.open(filename, "r")
+  if f then
+    local content = f:read("*all")
+    f:close()
+    -- make sure that the inline CSS don't mess with make4ht DOM filters
+    content = "<style type='text/css'>\n<!-- " .. content .. " -->\n</style>"
+    return content
+  end
+end
+
+-- this filter chain will insert CSS
+local cssinliner = filter {
+  function(html, par)
+    local cssname = par.input .. ".css"
+    -- TeX4ht can produce multiple HTML files. We will load the CSS file contents 
+    -- only for the first time, and cache it for the future use
+    csscontent = csscontent or load_css(cssname)
+    if csscontent then
+      -- we use just string substitution to replace <link ...href="\jobname.css">
+      -- the replacement function is used in order to prevent Lua errors caused by % characters in CSS
+      html = html:gsub("<link[^>]+" .. cssname .. ".->", function(s) return csscontent  end)
+    end
+    return html
+  end
+}
+
+-- DOM filter to convert dl.thebibliography to ol
+local bib2list = domfilter {
+  function(dom)
+    -- Find all dl.thebibliography elements
+    for _, dl in ipairs(dom:query_selector("dl.thebibliography")) do
+      -- Create new ol element
+      local ol = dl:create_element("ol", {class="thebibliography"})
+      
+      -- Process dt/dd pairs into li elements
+      local dt_elements = {}
+      local dd_elements = {}
+      
+      for _, child in ipairs(dl:get_children()) do
+        if child:is_element() then
+          if child:get_element_name() == "dt" then
+            table.insert(dt_elements, child)
+          elseif child:get_element_name() == "dd" then
+            table.insert(dd_elements, child)
+          end
+        end
+      end
+      
+      -- Combine dt and dd into li elements
+      for i = 1, #dt_elements do
+        local li = dl:create_element("li")
+        if dd_elements[i] then
+          -- Copy content from dd to li
+          for _, child in ipairs(dd_elements[i]:get_children()) do
+            li:add_child_node(child:copy_node())
+          end
+        end
+        ol:add_child_node(li)
+      end
+      
+      -- Replace dl with ol
+      dl:replace_node(ol)
+    end
+    
+    return dom
+  end
+}
+
+-- Apply both filters
+Make:match("html$", cssinliner)
+Make:match("html$", bib2list)

@@ -2,49 +2,6 @@
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 
-% Enable html conversion through lwarp
-\usepackage[mathjax]{lwarp}
-
-\makeatletter
-\@ifpackageloaded{lwarp}{%
-  % lwarp is loaded
-  % Instruct lwarp to help generate html output for MS Word reading
-  \booltrue{FormatWP}
-  
-  % Specify font and other styles for html output
-  \CSSFilename{rsnastyle.css}
-}{%
-  % lwarp is NOT loaded
-}
-\makeatother
-
-% Hack to make the bibliography into a numbered list in MS Word
-% See https://github.com/bdtc/lwarp/discussions/38
-\makeatletter
-
-\newcommand*{\LWR@enumerateitem}[1][]{%
-    \LWR@stoppars%
-    \LWR@startnewdepth{listitem}%
-    \LWR@htmltag{li}%
-    \LWR@orignewline%
-    \LWR@startpars%
-    \LWR@ensuredoingapar%
-    \LWR@origitem[#1]%
-}
-
-\def\LWR@enumeratestart{%
-    \renewcommand*{\LWR@printcloselist}{\LWR@printcloseenumerate}%
-    \renewcommand*{\LWR@printopenlist}{%
-        ol % space
-        class=\textquotedbl{}enumerate\textquotedbl{} % space
-        style=\textquotedbl\LWR@print@mbox{list-style-type:decimal}\textquotedbl{}%
-    }%
-    \LetLtxMacro\item\LWR@enumerateitem%
-    \LWR@nulllistfills%
-}
-
-\makeatother
-
 \usepackage{graphicx} % Required for inserting images
 
 % Page size
