@@ -73,6 +73,16 @@ local bib2list = domfilter {
   end
 }
 
--- Apply both filters
+-- Remove citation links
+local citationunlinker = filter {
+  function(html)
+    -- Remove <a> tags within citations but keep the text
+    html = html:gsub('<a%s+href=["\']main%.html#[^"\']*["\']>(%d+)</a>', '%1')
+    return html
+  end
+}
+
+-- Apply all filters
 Make:match("html$", cssinliner)
 Make:match("html$", bib2list)
+Make:match("html$", citationunlinker)
